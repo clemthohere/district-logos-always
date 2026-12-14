@@ -1,12 +1,12 @@
-# District Logos, every entry
+# District Logos, every entry: a GTA VI mod
 
-**A small mod DLL that shows a district's logo each time you enter a different district, not only the first time you discover it.**
+**A small mod DLL for GTA VI that shows a district's logo each time you enter a different district, not only the first time you discover it.**
 
 ![One drive, five location changes: without the mod the logo shows only on the first visit; with the mod it also shows each time you enter a different district you already know](docs/route.svg)
 
 ## In short
 
-The game's map is split into districts, and each one has its own hand-made logo. When you discover a district, its logo appears as a 4-second banner. After that you never see it again in that playthrough: every later visit shows only the plain area name.
+GTA VI's map of Leonida is split into districts, and each one has its own hand-made logo. When you discover a district, its logo appears as a 4-second banner. After that you never see it again in that playthrough: every later visit shows only the plain area name.
 
 This mod brings the logo back each time you cross into a different district you have already discovered. Everything else stays as the game made it: first visits, discovery, progress and saves work exactly as before. The mod changes the game's code in memory only, and only after checking that the code is exactly the version it was made for.
 
@@ -19,8 +19,8 @@ There are 44 of these logos, and each was drawn for its own district. That is a 
 ## About the logos
 
 - **44 logos**, one for each district of the map, each a distinct piece of graphic design.
-- They were made in-house by the game's studio. As far as I could find, no individual artist has been credited publicly.
-- In the unmodded game, a logo appears only at the moment its district is first discovered, then never again in that playthrough. Players noticed this when the game came out, and some asked for a patch that shows the logos on every entry. This mod does that.
+- Rockstar Games made them in-house. As far as I could find, no individual artist has been credited publicly.
+- In the unmodded game, a logo appears only at the moment its district is first discovered, then never again in that playthrough. In December 2026, [a post by SourceVI on X](https://x.com/SourceVI/status/2128975851186168023) drew attention to this, and players [asked for a patch](https://x.com/samwrite/status/2128995188542431326) that shows the logos on every entry. This mod does that.
 
 This repository contains none of the game's art or code. It holds only the mod's own source, plus the offsets and hashes it uses to recognise the game build.
 
@@ -43,7 +43,7 @@ The mod remembers the last district you entered for as long as the game runs. Af
 You need:
 
 - Windows 10 or 11, 64-bit.
-- The game build **Series X 1.0.2.1**.
+- GTA VI, build **Series X 1.0.2.1**.
 - A launcher that loads every `.dll` in a `mods` folder before it loads the game.
 
 Steps:
@@ -173,4 +173,4 @@ The `tools` folder holds what was used to make and check the patch:
 
 ## License
 
-[GPL-3.0](LICENSE). The game, its logos and its art belong to their owners. This repository contains none of them.
+[GPL-3.0](LICENSE). GTA VI, its district logos and its art belong to Rockstar Games. This is a fan-made mod, not affiliated with or endorsed by Rockstar Games, and this repository contains none of their art or code.
