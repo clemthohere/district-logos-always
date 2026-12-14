@@ -48,12 +48,12 @@ You need:
 
 Steps:
 
-1. Download `district-logos.dll` from the [latest release](https://github.com/clemthohere/district-logos_by-clemtho/releases/latest).
+1. Download the `.dll` file from the [latest release](https://github.com/clemthohere/district-logos_by-clemtho/releases/latest).
 2. Create a folder named `mods` beside the launcher's main `.exe`, if it is not there yet.
-3. Copy `district-logos.dll` into it.
+3. Copy the file into `mods` and rename it to `district-logos.dll`. The log file takes the DLL's name, so this keeps it matching the steps below.
 4. Start the game as usual.
 
-To update, replace the file. To uninstall, delete it. The next start runs the unmodded game.
+To update, replace the file, keeping the name `district-logos.dll`. To uninstall, delete it. The next start runs the unmodded game.
 
 ## Check that it works
 
