@@ -1,0 +1,21 @@
+[package]
+name = "district-logos"
+version = "1.0.0"
+edition = "2021"
+publish = false
+description = "Mod DLL: a district's logo on every entry into a different district, not only the first visit"
+
+[lib]
+name = "district_logos"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[dev-dependencies]
+iced-x86 = { version = "=1.22.0", default-features = false, features = ["std", "decoder", "intel", "instr_info"] }
+
+[profile.release]
+panic = "abort"
+lto = true
+opt-level = "s"
+codegen-units = 1
+strip = true
