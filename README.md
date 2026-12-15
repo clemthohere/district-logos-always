@@ -60,10 +60,10 @@ Every shot below is taken in-game with the mod running.
 
 ### What you need
 
-So far, this mod works on **LARP-based compatibility layers** running the **Xbox build** of GTA VI (Xbox Series X `1.0.2.1`).
+So far, this mod works on **LARP-based compatibility layers** running the **Xbox build** of GTA VI (**Xbox Series X|S, build `1.0.2.1`**). Both Series X and Series S console profiles use the exact same `1.0.2.1` executable, so the mod works on both out of the box.
 
 - **Windows 10 or 11** (64-bit)
-- **GTA VI Xbox build** (Xbox Series X `1.0.2.1`)
+- **GTA VI Xbox build** (Xbox Series X|S, build `1.0.2.1`)
 - A **LARP-based compatibility layer / launcher** that automatically loads `.dll` files from a `mods` folder before starting the game
 
 ### Setup (takes 30 seconds)
@@ -107,7 +107,7 @@ The mod also creates a fresh `district-logos.log` right next to the DLL every ti
 
 | Log line | What it means |
 | :--- | :--- |
-| `district-logos 1.0.0 (for Series X 1.0.2.1)` | Mod loaded (always the first line). |
+| `district-logos 1.0.0 (for Series X 1.0.2.1)` | Mod loaded (always the first line; this same label appears on the Series S profile too). |
 | `waiting for the title image` | Normal: waiting for the launcher to map the game. |
 | `patched the title image at 0x... (on load): ...` | **All good, the mod is active!** |
 | `image at 0x... (N MiB, on load): not the Series X 1.0.2.1 code this mod patches; left unchanged` | Different game build detected, so the mod stepped aside and changed nothing. |
@@ -120,7 +120,7 @@ Yes. It's built to be as lightweight and non-invasive as possible:
 
 - **Memory only:** Never modifies any game file or save file. The only file it ever writes is its own small `district-logos.log`.
 - **Clean saves:** Repeat visits never flip discovery flags or touch progression. Saves made with the mod load identically without it.
-- **Strict build check:** Before writing a single byte, it verifies FNV-1a 64 hashes across three code windows (106, 46, and 130 bytes). If even one byte doesn't match the Xbox Series X 1.0.2.1 build, it backs off completely.
+- **Strict build check:** Before writing a single byte, it verifies FNV-1a 64 hashes across three code windows (106, 46, and 130 bytes). If even one byte doesn't match the Xbox Series X|S `1.0.2.1` executable, it backs off completely.
 - **Tiny footprint:** Patches just 39 bytes across three sites plus one 8 KiB helper block. No background threads, no extra hooks, and zero network access. It runs once at load time and gets out of the way.
 
 ---
@@ -167,7 +167,7 @@ sequenceDiagram
 
 ### The three patch sites
 
-All addresses are offsets into the game's code for the **Xbox Series X 1.0.2.1** build. Each site is replaced with a jump into the mod's decision stub, padded to the original instruction length.
+All addresses are offsets into the game's code for the **Xbox Series X|S `1.0.2.1`** build. Each site is replaced with a jump into the mod's decision stub, padded to the original instruction length.
 
 | Offset | Bytes | Original behavior | With the mod |
 | :--- | :---: | :--- | :--- |
