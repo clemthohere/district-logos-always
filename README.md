@@ -1,100 +1,133 @@
-# District Logos, every entry: a GTA VI mod
+# District Logos, Every Entry
 
-**A small mod DLL for GTA VI that shows a district's logo each time you enter a different district, not only the first time you discover it.**
+**See GTA VI's hand-crafted district logos every time you cross into a new neighborhood — not just once in an entire playthrough.**
+
+![Stockyard district logo appearing over the skyline at sunset](docs/screenshots/stockyard.jpg)
+
+---
+
+## Why I made this
+
+Leonida is split into **44 districts**, and every single one has its own custom-designed logo crafted in-house by Rockstar Games. The catch? In the unmodded game, each logo only flashes on screen for four seconds the very first time you discover that district — and then you never see it again for the rest of your playthrough. Every later visit just shows plain text.
+
+That felt like a real shame for how much art went into them. Back in December 2026, [a post by SourceVI on X](https://x.com/SourceVI/status/2128975851186168023) pointed this out and players [asked for a way](https://x.com/samwrite/status/2128995188542431326) to see the logos on every entry. I wanted the same thing whenever I'm cruising around the map, so I built this small mod to bring them back.
+
+*— clemtho*
+
+## Screenshots
+
+Every shot below is taken in-game with the mod running.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/balsero.jpg" alt="Balsero district logo appearing over a highway bridge at sunset" />
+      <br /><sub><b>Balsero</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/downtown.jpg" alt="Downtown district logo appearing on a sunny city street" />
+      <br /><sub><b>Downtown</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/decor-district.jpg" alt="Decor District logo in front of a reflective geometric building" />
+      <br /><sub><b>Decor District</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/bayside.jpg" alt="Bayside district logo along a palm-lined avenue" />
+      <br /><sub><b>Bayside</b></sub>
+    </td>
+  </tr>
+</table>
+
+**Proof on repeat visits:** Here is **Crosstown** popping up twice during the same playthrough — once on an earlier daytime drive, and again later at sunset after the district was already discovered:
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/crosstown-day.jpg" alt="Crosstown district logo during a daytime drive" />
+      <br /><sub><b>Crosstown</b> — earlier daytime drive</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/crosstown-sunset.jpg" alt="Crosstown district logo appearing again at sunset on a repeat visit" />
+      <br /><sub><b>Crosstown</b> — back again at sunset, logo still shows</sub>
+    </td>
+  </tr>
+</table>
+
+## Quick Install
+
+### What you need
+- **Windows 10 or 11** (64-bit)
+- **GTA VI**, build **Series X 1.0.2.1**
+- A launcher that automatically loads `.dll` files from a `mods` folder before starting the game
+
+### Setup (takes 30 seconds)
+1. Download the `.dll` from the **[latest release](https://github.com/clemthohere/district-logos_by-clemtho/releases/latest)**.
+2. Create a folder named `mods` next to your launcher's main `.exe` (if it doesn't exist yet).
+3. Drop the downloaded file into `mods` and rename it to **`district-logos.dll`**.
+   *(The log file uses the DLL's filename, so keeping this name makes it easy to check later.)*
+4. Launch the game as usual and go for a drive!
+
+**Updating or uninstalling:**
+- **Update:** Replace the file with the new release, keeping the name `district-logos.dll`.
+- **Uninstall:** Just delete `district-logos.dll`. Your next launch is completely vanilla.
+- **Temporarily disable:** Starting the game with the environment variable `LARP_DISTRICT_LOGOS=0` also turns the mod off (though some launchers manage this variable themselves, so deleting the DLL is always the sure way).
+- **Already using a launcher with a built-in district logos toggle?** Use either that or this DLL. If both are turned on by accident, whichever patches first wins and the other backs off safely — nothing breaks.
+
+## How it behaves in-game
+
+The mod is designed to feel like a natural part of the game — no logo spam when you're just walking in and out of a store, and all of Rockstar's original rules still apply.
 
 ![One drive, five location changes: without the mod the logo shows only on the first visit; with the mod it also shows each time you enter a different district you already know](docs/route.svg)
 
-## In short
+| Situation | Vanilla game | With this mod |
+| :--- | :--- | :--- |
+| Entering a district for the **first time** | Shows logo & marks discovered | Same as vanilla |
+| Crossing into a **different** district you've already visited | Plain area name only | **Shows the 4-second logo** *(nothing marked or saved)* |
+| Leaving a shop, interior, or unnamed spot back into the **same** district | Plain area name only | Same as vanilla *(no spam!)* |
+| Flying through above ~144 km/h (90 mph / 40 m/s) | Area name only (or held back on first visit) | Same as vanilla |
+| Inside a cutscene, menu, or with HUD turned off | No logo | Same as vanilla |
 
-GTA VI's map of Leonida is split into districts, and each one has its own hand-made logo. When you discover a district, its logo appears as a 4-second banner. After that you never see it again in that playthrough: every later visit shows only the plain area name.
+The mod keeps track of your last district for the current play session. Each time you start the game fresh, the first district you enter counts as a new one.
 
-This mod brings the logo back each time you cross into a different district you have already discovered. Everything else stays as the game made it: first visits, discovery, progress and saves work exactly as before. The mod changes the game's code in memory only, and only after checking that the code is exactly the version it was made for.
+## Checking that it's working
 
-## Why I made it
+When the game starts, you should see this line in the console:
 
-There are 44 of these logos, and each was drawn for its own district. That is a lot of careful design work, and you see each piece once, for four seconds. I found that a bit sad. I wanted to see them every time I drive into a district, so I made this mod.
-
-*clemtho*
-
-## About the logos
-
-- **44 logos**, one for each district of the map, each a distinct piece of graphic design.
-- Rockstar Games made them in-house. As far as I could find, no individual artist has been credited publicly.
-- In the unmodded game, a logo appears only at the moment its district is first discovered, then never again in that playthrough. In December 2026, [a post by SourceVI on X](https://x.com/SourceVI/status/2128975851186168023) drew attention to this, and players [asked for a patch](https://x.com/samwrite/status/2128995188542431326) that shows the logos on every entry. This mod does that.
-
-This repository contains none of the game's art or code. It holds only the mod's own source, plus the offsets and hashes it uses to recognise the game build.
-
-## What you will see
-
-| When you... | Without the mod | With the mod |
-|---|---|---|
-| enter a district for the first time | logo, district marked discovered | the same |
-| enter a different district you already discovered | area name only | **logo** (nothing is marked or saved) |
-| come back into the same district (out of a shop, an interior or an unnamed area) | area name only | the same |
-| enter a district above about 40 m/s (144 km/h) | area name only, or the logo held back on a first visit | the same |
-| are in a cutscene or a menu | no logo | the same |
-
-The game's own checks still apply to every logo the mod shows, just as on a first visit: the HUD must be free, and the game's HUD setting is respected.
-
-The mod remembers the last district you entered for as long as the game runs. After you start the game, the first district you enter counts as a new one.
-
-## Install
-
-You need:
-
-- Windows 10 or 11, 64-bit.
-- GTA VI, build **Series X 1.0.2.1**.
-- A launcher that loads every `.dll` in a `mods` folder before it loads the game.
-
-Steps:
-
-1. Download the `.dll` file from the [latest release](https://github.com/clemthohere/district-logos_by-clemtho/releases/latest).
-2. Create a folder named `mods` beside the launcher's main `.exe`, if it is not there yet.
-3. Copy the file into `mods` and rename it to `district-logos.dll`. The log file takes the DLL's name, so this keeps it matching the steps below.
-4. Start the game as usual.
-
-To update, replace the file, keeping the name `district-logos.dll`. To uninstall, delete it. The next start runs the unmodded game.
-
-## Check that it works
-
-On start, the console shows:
-
-```
+```text
 District logos: on (a district's logo shows each time you enter a different district).
 ```
 
-The mod also writes `district-logos.log` beside the DLL, cleared at each start:
+The mod also creates a fresh `district-logos.log` right next to the DLL every time you launch:
 
-| Log line | Meaning |
-|---|---|
-| `district-logos 1.0.0 (for Series X 1.0.2.1)` | The mod loaded. Always the first line. |
-| `waiting for the title image` | Normal: the game is not loaded yet. |
-| `patched the title image at 0x... (on load): ...` | **Working.** |
-| `image at 0x... (N MiB, on load): not the Series X 1.0.2.1 code this mod patches; left unchanged` | A different game build: the mod changed nothing. |
-| `image at 0x... (on load): not patched (...); left as it was` | It could not apply the patch safely, so it changed nothing. The console says so too. |
-| `off: LARP_DISTRICT_LOGOS=0; nothing changed` | Switched off by the environment variable. |
+| Log line | What it means |
+| :--- | :--- |
+| `district-logos 1.0.0 (for Series X 1.0.2.1)` | Mod loaded (always the first line). |
+| `waiting for the title image` | Normal — waiting for the launcher to map the game. |
+| `patched the title image at 0x... (on load): ...` | **All good — the mod is active!** |
+| `image at 0x... (N MiB, on load): not the Series X 1.0.2.1 code this mod patches; left unchanged` | Different game build detected, so the mod stepped aside and changed nothing. |
+| `image at 0x... (on load): not patched (...); left as it was` | Couldn't apply the patch safely, so it left the game untouched (shown in console too). |
+| `off: LARP_DISTRICT_LOGOS=0; nothing changed` | Disabled via environment variable. |
 
-## Turning it off
+## Is it safe?
 
-Delete the DLL. That always works.
+Yes — it's built to be as lightweight and non-invasive as possible:
 
-The mod also stays off when the game starts with the environment variable `LARP_DISTRICT_LOGOS=0`. Some launchers set this variable themselves, so deleting the DLL is the sure way.
+- **Memory only:** Never modifies any game file or save file. The only file it ever writes is its own small `district-logos.log`.
+- **Clean saves:** Repeat visits never flip discovery flags or touch progression. Saves made with the mod load identically without it.
+- **Strict build check:** Before writing a single byte, it verifies FNV-1a 64 hashes across three code windows (106, 46, and 130 bytes). If even one byte doesn't match Series X 1.0.2.1, it backs off completely.
+- **Tiny footprint:** Patches just 39 bytes across three sites plus one 8 KiB helper block. No background threads, no extra hooks, and zero network access — it runs once at load time and gets out of the way.
 
-If your launcher has its own built-in district-logos option, use either that or this DLL. If both are active, whichever patches first wins: the other one finds the code already changed and leaves it alone, so nothing breaks.
+---
 
-## Safety
+<details>
+<summary><strong>Under the hood: how the patch works</strong> (diagrams &amp; offsets)</summary>
 
-- **Memory only.** The mod never changes a game file or a save. The only file it writes is its own log.
-- **Checks before it writes.** It first hashes three stretches of the game's code (106, 46 and 130 bytes, FNV-1a 64). If even one byte differs, it changes nothing.
-- **Small change.** It rewrites 39 bytes in three places and adds one 8 KiB block next to the game's code: one page for the new decision code, and one page for the last district.
-- **Nothing else.** It starts no threads, hooks no other functions and uses no network. It acts once, at the moment the game is loaded.
-- **Saves stay clean.** A repeat visit never marks anything, so discovery and progress stay exactly as the game keeps them. Saves made with the mod load fine without it.
+Once per frame, the game's location tracker checks if you moved into a new area and looks up its district. An undiscovered district runs through a speed check, gets marked discovered, and shows its logo. An already-discovered district skips straight to the plain area name.
 
-## How it works
-
-Once a frame, the game's location tracker checks whether you moved into a new location. When you did, it looks up that location's district. An undiscovered district goes through a speed check, gets marked discovered, and shows its logo. A district already discovered goes straight to the area name.
-
-The mod changes that last decision. A discovered district now also shows its logo, provided it is not the district you were last in and you pass the same speed check:
+This mod tweaks that branch so a discovered district also displays its logo — as long as it isn't the district you were just in and you pass the game's normal speed check:
 
 ```mermaid
 flowchart TD
@@ -111,9 +144,9 @@ flowchart TD
     class D,S,L mod
 ```
 
-The orange steps are what the mod adds. Everything else is the game's own logic, untouched.
+The amber steps are what the mod adds; everything else is the game's original logic, untouched.
 
-### Loading
+### Load sequence
 
 ```mermaid
 sequenceDiagram
@@ -131,46 +164,55 @@ sequenceDiagram
 
 ### The three patch sites
 
-All addresses are offsets into the game's code for build Series X 1.0.2.1. Each site is replaced by a jump into the mod's decision code, padded to the original length.
+All addresses are offsets into the game's code for build **Series X 1.0.2.1**. Each site is replaced with a jump into the mod's decision stub, padded to the original instruction length.
 
-| Offset | Bytes | In the game | With the mod |
-|---|---|---|---|
-| `0x3cba0bf` | 15 | On a location change: undiscovered goes to the speed check, discovered goes to the area name. | No district: area name. Undiscovered: speed check, as before. Discovered and the same as last time: area name. Discovered and different: speed check. |
-| `0x3cb9f67` | 15 | When a first visit held back for speed is checked again. | The same decision as above. A district that passes goes straight on, since the speed check already passed. |
-| `0x3cba17c` | 9 | Speed check result: too fast holds the logo back; otherwise mark and show the logo. | Too fast: hold back if undiscovered (as before), area name if discovered. Otherwise: mark and show the logo if undiscovered (as before), logo without marking if discovered. |
+| Offset | Bytes | Original behavior | With the mod |
+| :--- | :---: | :--- | :--- |
+| `0x3cba0bf` | 15 | On a location change: undiscovered goes to the speed check; discovered goes to the area name. | No district → area name. Undiscovered → speed check (unchanged). Discovered & same as last → area name. Discovered & different → speed check. |
+| `0x3cb9f67` | 15 | Re-checks a first visit that was previously held back for speed. | Same decision as above. A district that passes continues straight on since the speed check already succeeded. |
+| `0x3cba17c` | 9 | Speed check result: too fast holds the logo back; otherwise marks discovered and shows the logo. | Too fast → hold back if undiscovered (unchanged), area name if discovered. Otherwise → mark & show logo if undiscovered (unchanged), show logo without marking if discovered. |
 
-The last district is a 32-bit name hash, kept in the data page. It is updated whenever you enter a district different from the last one, or any undiscovered district. It starts empty at each game start.
+The last visited district is stored as a 32-bit name hash in the mod's data page, updated whenever you enter a different district or any undiscovered district, and cleared on each game launch. The 8 KiB helper block (one execute-read code page, one data page) is allocated within jump range of the game's code — trying just below first, then just above — and the code page is marked execute-read before any jump is written.
 
-The mod finds memory for its block within jump range of the game's code (it tries just below the game's code first, then just above). The code page is set to execute-read before any jump to it is written.
+</details>
 
-## Build from source
+<details>
+<summary><strong>Build from source, tests &amp; tools</strong></summary>
 
-Needs Rust (stable) with the `x86_64-pc-windows-msvc` target.
+### Build
 
-```
+Requires Rust (stable) with the `x86_64-pc-windows-msvc` target:
+
+```sh
 cargo build --release
 ```
 
-Copy `target\release\district_logos.dll` into `mods` as `district-logos.dll`. The log takes the DLL's name, so keep that name to match the steps above.
+Copy `target\release\district_logos.dll` into your `mods` folder and rename it to `district-logos.dll`.
 
-## Tests
+### Tests
 
-```
+```sh
 cargo test
 ```
 
-The tests run the mod's decisions on the CPU against stand-ins for the game code, with no game code and no game file needed. They cover a 17-step sequence through every case above, the disassembly of the generated code, and that each patched site ends exactly where the game's code continues.
+The test suite runs the mod's generated x86-64 decision code directly on your CPU against stand-ins for the game code — no game files needed. It verifies a 17-step route covering every branch above, checks the disassembly, and confirms every patch site resumes cleanly where the game's code continues.
 
-To also test against the real game code, set `DL_EXE` to the path of the game's executable. The test then reads only the three code windows it verifies. It checks that one wrong byte makes the mod refuse and change nothing, and that the real code gets patched and passes the same 17 steps.
+To also verify against the real game executable, set `DL_EXE` to its path before running `cargo test`. The test reads only the three verified code windows, confirms a single altered byte makes the mod refuse to patch, and runs the same 17-step suite against the patched code.
 
-## Tools
+### Tools
 
-The `tools` folder holds what was used to make and check the patch:
+Everything in `tools/` was used to build and verify the patch:
 
-- `windows.py`: prints the hashes of the three checked code windows, and confirms no relocation or thread-local load falls inside them (`python -I tools/windows.py <exe>`).
-- `loadcheck`: loads the mod, then maps the launcher's prepared game image the same way the launcher does, and reports whether the three sites were patched (`loadcheck <mod.dll> <prepared image.dll>`).
-- `mods-of.ps1`: lists the modules of a running process that match a pattern, with their base address and size.
+- `windows.py`: prints the FNV-1a 64 hashes of the three checked code windows and verifies no relocation or thread-local load falls inside them (`python -I tools/windows.py <exe>`).
+- `loadcheck`: loads the mod, maps the launcher's prepared game image the same way the launcher does, and reports whether all three sites patched (`loadcheck <mod.dll> <prepared image.dll>`).
+- `mods-of.ps1`: lists loaded modules of a running process matching a pattern, along with base address and size.
 
-## License
+</details>
 
-[GPL-3.0](LICENSE). GTA VI, its district logos and its art belong to Rockstar Games. This is a fan-made mod, not affiliated with or endorsed by Rockstar Games, and this repository contains none of their art or code.
+---
+
+## License & Credits
+
+Licensed under **[GPL-3.0](LICENSE)**.
+
+GTA VI and its 44 district logos belong to **Rockstar Games** (as far as I could find, no individual artist has been publicly credited). This is an unofficial, fan-made mod not affiliated with or endorsed by Rockstar Games. This repository contains no extracted game assets, logo files, or game code — only the mod's own source code and a few in-game screenshots showing it in action.
