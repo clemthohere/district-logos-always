@@ -41,8 +41,8 @@ use std::sync::atomic::{AtomicBool, Ordering};
 type Handle = *mut c_void;
 
 const VERSION: &str = env!("CARGO_PKG_VERSION");
-/// The build this mod was made for (the launcher's known-build label).
-const BUILD: &str = "Series X 1.0.2.1";
+/// The build this mod was made for.
+const BUILD: &str = "Xbox Series X|S 1.0.2.1";
 
 /// Code windows checked before anything is written: (start RVA, end RVA,
 /// FNV-1a 64 of the original bytes). They hold the three patched spans,

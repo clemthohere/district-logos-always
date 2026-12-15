@@ -107,10 +107,10 @@ The mod also creates a fresh `district-logos.log` right next to the DLL every ti
 
 | Log line | What it means |
 | :--- | :--- |
-| `district-logos 1.0.0 (for Series X 1.0.2.1)` | Mod loaded (always the first line; this same label appears on the Series S profile too). |
+| `district-logos 1.0.0 (for Xbox Series X\|S 1.0.2.1)` | Mod loaded (always the first line; v1.0 release prints `for Series X 1.0.2.1` on both profiles). |
 | `waiting for the title image` | Normal: waiting for the launcher to map the game. |
 | `patched the title image at 0x... (on load): ...` | **All good, the mod is active!** |
-| `image at 0x... (N MiB, on load): not the Series X 1.0.2.1 code this mod patches; left unchanged` | Different game build detected, so the mod stepped aside and changed nothing. |
+| `image at 0x... (N MiB, on load): not the Xbox Series X\|S 1.0.2.1 code this mod patches; left unchanged` | Different game build detected, so the mod stepped aside and changed nothing. |
 | `image at 0x... (on load): not patched (...); left as it was` | Couldn't apply the patch safely, so it left the game untouched (shown in console too). |
 | `off: LARP_DISTRICT_LOGOS=0; nothing changed` | Disabled via environment variable. |
 
