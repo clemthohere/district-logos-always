@@ -59,9 +59,12 @@ Every shot below is taken in-game with the mod running.
 ## Quick Install
 
 ### What you need
+
+So far, this mod works on **LARP-based compatibility layers** running the **Xbox build** of GTA VI (Xbox Series X `1.0.2.1`).
+
 - **Windows 10 or 11** (64-bit)
-- **GTA VI**, build **Series X 1.0.2.1**
-- A launcher that automatically loads `.dll` files from a `mods` folder before starting the game
+- **GTA VI Xbox build** (Xbox Series X `1.0.2.1`)
+- A **LARP-based compatibility layer / launcher** that automatically loads `.dll` files from a `mods` folder before starting the game
 
 ### Setup (takes 30 seconds)
 1. Download the `.dll` from the **[latest release](https://github.com/clemthohere/district-logos_by-clemtho/releases/latest)**.
@@ -117,7 +120,7 @@ Yes. It's built to be as lightweight and non-invasive as possible:
 
 - **Memory only:** Never modifies any game file or save file. The only file it ever writes is its own small `district-logos.log`.
 - **Clean saves:** Repeat visits never flip discovery flags or touch progression. Saves made with the mod load identically without it.
-- **Strict build check:** Before writing a single byte, it verifies FNV-1a 64 hashes across three code windows (106, 46, and 130 bytes). If even one byte doesn't match Series X 1.0.2.1, it backs off completely.
+- **Strict build check:** Before writing a single byte, it verifies FNV-1a 64 hashes across three code windows (106, 46, and 130 bytes). If even one byte doesn't match the Xbox Series X 1.0.2.1 build, it backs off completely.
 - **Tiny footprint:** Patches just 39 bytes across three sites plus one 8 KiB helper block. No background threads, no extra hooks, and zero network access. It runs once at load time and gets out of the way.
 
 ---
@@ -164,7 +167,7 @@ sequenceDiagram
 
 ### The three patch sites
 
-All addresses are offsets into the game's code for build **Series X 1.0.2.1**. Each site is replaced with a jump into the mod's decision stub, padded to the original instruction length.
+All addresses are offsets into the game's code for the **Xbox Series X 1.0.2.1** build. Each site is replaced with a jump into the mod's decision stub, padded to the original instruction length.
 
 | Offset | Bytes | Original behavior | With the mod |
 | :--- | :---: | :--- | :--- |
